@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicación Peregrino</title>
+    <script src="rest.js"></script>
+    <script src="rpc.js"></script>
+    <script src="main.js" defer></script>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        .container { width: 60%; margin: auto; }
+        .hidden { display: none; }
+        label, input, select, button { display: block; margin: 10px auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid black; padding: 8px; text-align: center; }
+        
+        .mensaje-peregrino {
+        color: red;
+}
+     .mensaje-sanitario {
+        color: green;
+}
+
+    </style>
+    
+</head>
+<body>
+    <div class="container">
+        <h1>Aplicación Peregrino</h1>
+       <!-- Pantalla de Login -->
+        <div id="login">
+            <h2>Acceso</h2>
+            <label for="codigo_acceso">Cód. acceso:</label>
+            <input type="text" id="codigo_acceso">
+            <button onclick="iniciarSesion()">Entrar</button>
+            <button onclick="mostrarRegistro()">Registrarse</button>
+        </div>
+
+
+<div id="registro" class="hidden">
+    <h2>Registro / Modificación datos</h2>
+
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre">
+
+    <label for="apellidos">Apellidos:</label>
+    <input type="text" id="apellidos">
+
+    <label for="fecha_nacimiento">Fecha de nacimiento:</label>
+    <input type="date" id="fecha_nacimiento">
+
+    <label for="genero">Género:</label>
+    <select id="genero">
+        <option value="H">Hombre</option>
+        <option value="M">Mujer</option>
+    </select>
+
+    <label for="altura">Altura (cm):</label>
+    <input type="number" id="altura">
+
+    <label for="peso">Peso (kg):</label>
+    <input type="number" id="peso">
+
+    <label for="codigo_registro">Código de acceso:</label>
+    <input type="text" id="codigo_registro">
+
+    <br><br>
+    <button onclick="registrarPeregrino()">Guardar</button>
+    <button onclick="volverLogin()">Cancelar</button>
+</div>
+
+        
+        <!-- Pantalla de Inicio -->
+        <div id="inicio" class="hidden">
+            <h2>Inicio</h2>
+            <p id="bienvenida"></p>
+            <button onclick="mostrarEditarPeregrino()">Editar datos</button>
+             
+            <button onclick="enviarDatosMinisterio()">Enviar datos al Ministerio</button>
+            
+            <button onclick="examen()">Ejercicio examen</button>
+            
+            
+
+
+<h3>Avisos</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Texto</th>
+    </tr>
+  </thead>
+  <tbody id="tabla_avisos"></tbody> 
+</table>
+
+
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ruta</th>
+                        <th>Fecha Inicio</th>
+                        <th>Fecha Fin</th>
+                        <th>Abrir</th>
+                        <th>Eliminar</th>
+                    </tr>
+                </thead>
+                <tbody id="lista_viajes"></tbody>
+            </table>
+            <button onclick="mostrarPantallaNuevoViaje()">Añadir viaje</button>
+            <button onclick="cerrarSesion()">Salir</button>
+        </div>
+
+
+<!-- Pantalla de Viaje -->
+<div id="viaje" class="hidden">
+    <h2>Datos del Viaje</h2>
+    <p><strong>Ruta:</strong> <span id="nombre_ruta"></span></p>
+    <p><strong>Fecha Inicio:</strong> <span id="fecha_inicio"></span></p>
+    <p><strong>Fecha Fin:</strong> <span id="fecha_fin"></span></p>
+    <table>
+        <thead>
+            <tr>
+                <th>Origen</th>
+                <th>Destino</th>
+                <th>Km</th>
+                <th>Dif.</th>
+                <th>Desn.</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody id="lista_jornadas"></tbody>
+    </table>
+    <h3>Mensajes</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Etapa</th>
+                <th>Sanitario</th>
+                <th>Texto</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody id="lista_mensajes"></tbody>
+    </table>
+
+
+    <button onclick="mostrarPantallaNuevoMensaje()">Añadir mensaje</button>
+    <button onclick="volverInicio()">Volver al listado</button>
+</div>
+
+
+<div id="nuevo_mensaje" class="hidden">
+    <h2>Nuevo Mensaje</h2>
+    <label for="select_mensaje_etapa">Etapa:</label>
+    <select id="select_mensaje_etapa"></select>
+    <label for="mensaje_texto">Mensaje:</label>
+    <textarea id="mensaje_texto" rows="4" cols="50"></textarea>
+    <br><br>
+    <button onclick="guardarNuevoMensaje()">Guardar</button>
+    <button onclick="cancelarNuevoMensaje()">Cancelar</button>
+</div>
+
+
+<div id="nuevo_viaje" class="hidden">
+    <h2>Viaje nuevo</h2>
+    
+    <label for="select_ruta">Ruta:</label>
+    <select id="select_ruta" onchange="cargarEtapas()"></select>
+
+    <label for="select_etapa_origen">Etapa origen:</label>
+    <select id="select_etapa_origen"></select>
+
+    <label for="select_etapa_destino">Etapa destino:</label>
+    <select id="select_etapa_destino"></select>
+
+    <label for="fecha_nuevo_viaje">Fecha inicio:</label>
+    <input type="date" id="fecha_nuevo_viaje">
+
+    <br><br>
+    <button onclick="guardarNuevoViaje()">Guardar</button>
+    <button onclick="cancelarNuevoViaje()">Cancelar</button>
+</div>
+
+</body>
+</html>
